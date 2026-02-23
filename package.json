@@ -1,0 +1,50 @@
+{
+  "name": "ai-date-planner",
+  "version": "1.0.0",
+  "description": "AI Date Planner – Smart Dating Assistant",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "node server-example.js",
+    "start:api": "node server-example.js",
+    "frontend": "npx serve www -l 8080",
+    "start": "npx concurrently -n api,web \"npm run server\" \"npm run frontend\"",
+    "device:ip": "sh -c 'echo \"Mac IP (for device test):\" && (ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null) || echo \"→ System Settings → Network → Wi‑Fi → Details\"'",
+    "build:ios": "cordova build ios",
+    "run:ios": "cordova run ios",
+    "sync:ios": "npx cap sync ios",
+    "open:ios": "npx cap open ios"
+  },
+  "keywords": [
+    "date planner",
+    "dating ideas",
+    "relationship assistant",
+    "AI planner"
+  ],
+  "author": "AI Date Planner Team",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/ios": "^5.0.0",
+    "axios": "^1.13.5",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^4.22.1",
+    "http-proxy-agent": "^7.0.2",
+    "https-proxy-agent": "^7.0.6",
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^5.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "ios"
+    ],
+    "plugins": {
+      "cordova-plugin-whitelist": {},
+      "cordova-plugin-statusbar": {},
+      "cordova-plugin-splashscreen": {}
+    }
+  }
+}
